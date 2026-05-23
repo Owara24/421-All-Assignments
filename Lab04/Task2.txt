@@ -1,0 +1,19 @@
+R1:
+en
+conf t
+interface g0/0
+ip helper-address 192.168.60.253
+exit
+exit
+copy run start
+
+
+R2:
+en
+conf t
+interface g0/1
+ip address dhcp
+no shutdown
+exit
+exit
+show ip interface brief

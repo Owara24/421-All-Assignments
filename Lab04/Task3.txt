@@ -1,0 +1,35 @@
+Part 1:
+PC1:
+ping 172.31.0.254
+
+Part 2:
+R1:
+en
+conf t
+ip route 172.31.0.0 255.255.255.0 172.31.1.193
+ip route 172.31.1.196 255.255.255.252 172.31.1.193
+ip route 172.31.1.128 255.255.255.192 172.31.1.193
+exit
+show ip route
+
+PC1:
+ping 172.31.0.0
+
+R2:
+en
+conf t
+ip route 172.31.1.0 255.255.255.128 se0/0/0
+ip route 172.31.1.128 255.255.255.192 se0/0/1
+exit
+show ip route
+
+R3:
+en
+conf t
+exit
+show ip route
+ip route 0.0.0.0 0.0.0.0 se0/0/1
+
+PC1:
+ping 172.31.0.254
+tracert 172.31.0.254

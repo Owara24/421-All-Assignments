@@ -1,0 +1,63 @@
+Part 1
+
+Edge_Router:
+en
+conf t
+ip route 0.0.0.0 0.0.0.0 se0/0/0
+exit
+show ip route
+
+PC-A:
+tracert 198.0.0.10
+
+Edge_Router:
+conf t
+ip route 0.0.0.0 0.0.0.0 se0/0/1 5
+exit
+show ip route
+show run
+
+Part 2
+
+Edge_Router:
+conf t
+int se0/0/0
+shutdown
+exit
+exit
+show ip route
+
+PC-A:
+tracert 198.0.0.10
+
+Edge_Router:
+conf t
+int se0/0/0
+no shut
+
+PC-A:
+tracert 198.0.0.10
+
+Part 3:
+
+Edge_Router:
+ipv6 unicast-routing
+ipv6 route ::/0 2001:DB8:A:2::1 5
+end
+show ip route
+
+PC-A:
+tracert 198.0.0.10
+
+Edge_Router:
+conf t
+int se0/0/0
+shutdown
+
+PC-A:
+tracert 198.0.0.10
+
+
+
+
+
